@@ -21,17 +21,17 @@ const Home = ({ onLogout }) => {
         setTracks(data);
     };
 
-    // ✅ ВИПРАВЛЕНО: Streaming з авторизацією
+ 
     const handleTrackClick = async (track) => {
         if (currentTrack?.id === track.id) {
             isPlaying ? audio.pause() : audio.play();
             setIsPlaying(!isPlaying);
         } else {
             try {
-                // Отримуємо URL і headers з токеном
+              
                 const streamConfig = apiService.getTrackStreamUrl(track.id);
                 
-                // Завантажуємо аудіо через fetch з авторизацією
+              
                 const response = await fetch(streamConfig.url, {
                     method: 'GET',
                     headers: streamConfig.headers,
@@ -42,17 +42,17 @@ const Home = ({ onLogout }) => {
                     throw new Error('Failed to load track');
                 }
 
-                // Конвертуємо response в blob
+               
                 const blob = await response.blob();
                 const objectUrl = URL.createObjectURL(blob);
                 
-                // Встановлюємо blob URL як джерело аудіо
+        
                 audio.src = objectUrl;
                 audio.play();
                 setCurrentTrack(track);
                 setIsPlaying(true);
 
-                // Очищуємо blob URL після завершення
+          
                 audio.onended = () => {
                     URL.revokeObjectURL(objectUrl);
                     setIsPlaying(false);
